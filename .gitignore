@@ -1,0 +1,10 @@
+.build/
+.DS_Store
+dist/
+*.yanakey
+history.json
+.env
+.env.*
+*.p12
+*.p8
+*.pem
