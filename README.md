@@ -1,41 +1,172 @@
+<div align="center">
+
+<img src="media/logo.png" alt="托着脸发呆的 Yana" width="96" height="96" />
+
 # Yana · macOS 桌宠
 
-适用于 macOS 13 及以上版本，支持 Apple 芯片和 Intel Mac。
+**一只住在 Mac 桌面上的卷发小姑娘。她会散步、喝咖啡、抱着枕头午睡，也会在你点她时比个心。**
 
-[下载安装包和教程](https://github.com/zhaipan0211-droid/Yana/releases/latest) · [查看图文教程](output/pdf/Yana-Mac使用教程.pdf)
+<p>
+  <a href="https://github.com/zhaipan0211-droid/Yana/releases/latest"><img src="https://img.shields.io/badge/release-v0.3.5-C65E4F" alt="版本 v0.3.5" /></a>
+  <img src="https://img.shields.io/badge/macOS-13%2B-555555?logo=apple&amp;logoColor=white" alt="macOS 13 及以上" />
+  <img src="https://img.shields.io/badge/Swift-SwiftUI-F05138?logo=swift&amp;logoColor=white" alt="Swift 与 SwiftUI" />
+  <img src="https://img.shields.io/badge/AppKit-Core%20Graphics-367DBA" alt="AppKit 与 Core Graphics" />
+  <img src="https://img.shields.io/badge/Apple%20Silicon-Intel-418477" alt="Apple 芯片与 Intel" />
+  <img src="https://img.shields.io/badge/DeepSeek-optional-5369CD" alt="可选 DeepSeek 聊天" />
+</p>
 
-在发布页的 Assets 中下载带教程的 ZIP。解压后再打开里面的 `Yana-Mac.zip`，将 `Yana.app` 拖到「应用程序」并双击启动。菜单栏的爱心可以找回窗口，也可以暂停、隐藏或退出。没有开机启动项。
+**[下载 Mac 版和中文教程](https://github.com/zhaipan0211-droid/Yana/releases/download/v0.3.5/Yana-Mac-0.3.5-Guide.zip)**　·　[在线阅读教程](output/pdf/Yana-Mac使用教程.pdf)　·　[版本说明](https://github.com/zhaipan0211-droid/Yana/releases/latest)
 
-![Yana 散步、跑步、瑜伽和办公预览](Yana.gif)
+</div>
 
-## 桌面操作
+---
 
-- 拖动 Yana 移动位置，单击比心，双击打开聊天。
-- 右键可选三组共 15 个动作。「日常」有吃饭、看 iPad 和喝咖啡。「桌面」有横向散步、跑步、瑜伽、办公、发呆和午休。「表情包」有开心、伤心、生气、爱你哦（比心）、惊讶和无语。手动选择会保留该动作。点「自由活动」恢复自动轮换。
-- 自由活动先展示侧面散步、跑步、站立侧伸和办公，之后按本地时间和随机顺序切换。午休在中午 12 点至下午 2 点之间有机会出现，随时可以手动选择。
-- 咖啡约 6 秒一轮，杯子竖着放在胸前，吸管移到嘴边停留后再放下。瑜伽时肩带与侧身联动，包身跟随摆动。午休用 4.8 秒完成一次午休呼吸。头部和肩膀轻微起伏，枕头和鞋子不移动。
+Yana 是一款 **Mac 原生桌面宠物**。打开后，她会沿着桌面散步，偶尔停下来做瑜伽、办公或发呆。右键可以从 **15 个动作和表情** 里挑一个，让她陪你做同一件事。
 
-## 聊天和数据
+**单击比心，双击聊天，拖动换位置。** 聊天默认使用离线短句，也可以在设置里接入自己的 DeepSeek API Key。
 
-聊天默认为离线预设短句。双击 Yana，在聊天窗口右上角打开设置，填写自己的 DeepSeek API Key，开启 DeepSeek。联网时会将当前消息和本次云端对话最近 10 轮发送给 DeepSeek，使用你的 API 额度。接口配置参考 [DeepSeek 官方文档](https://api-docs.deepseek.com/zh-cn/)。
+> 💡 **下载就能用。** 桌宠动作和离线聊天都不需要 API Key，也不用安装开发工具。支持 macOS 13 及以上版本。
 
-未保存的密钥在关闭联网或退出时清除。点「存入本机钥匙串」后，密钥和联网开关会在下次打开聊天时恢复。点「移除本机密钥」可删除当前 Mac 上的密钥并关闭联网。要更换密钥，可以移除后再填写。
+## 🎬 操作演示
 
-### 换一台 Mac
+![Yana 的动作菜单及对应动画，依次展示散步、午休、喝咖啡和比心](media/demo.gif)
 
-两台 Mac 可以使用不同的 Apple 账户。请在两台电脑上都使用 Yana 0.3.5 或更新版本。
+右键点 Yana，选「桌面 → 午休」，她会蜷在粉色枕头上，随着呼吸轻轻起伏。点「自由活动」，她就会自己换动作。
 
-1. 在原电脑打开聊天设置，填入 Key 或使用已保存的 Key。点「加密导出…」，设置独立的强口令（至少 12 个字符），选择保存位置。
-2. 把 `dist/Yana-Mac.zip` 和导出的 `Yana.yanakey` 传到另一台电脑。单独保管口令。文件只含加密后的密钥和解密所需的格式信息，不包含聊天记录或口令。
-3. 在另一台电脑解压运行，打开聊天设置，点「导入密钥…」，选择文件，输入迁移口令。确认后保存到这台 Mac 的钥匙串。首次导入后保持离线，需要手动开启 DeepSeek。
-4. 使用同一密钥的两台 Mac 共用 API 额度。迁移是一次性的，后续修改和删除各自独立。导入成功后可删除不需要的迁移文件。忘记口令可在原电脑重新导出。
+## 📊 交互流程
 
-聊天文本在本机以 JSON 格式保存到 ~/Library/Application Support/Yana/history.json。打开聊天时和使用期间会清理超过 7 天的消息。应用退出期间没有后台清理进程。清空前有确认，8 秒内可撤销。
+```mermaid
+flowchart LR
+    A["启动 Yana"] --> B["自由活动"]
+    B --> C["右键选动作"]
+    C --> D["日常 · 桌面 · 表情包"]
+    D -->|点自由活动| B
+    B --> E["双击聊天"]
+    E --> F["离线短句 · 默认"]
+    E -->|手动开启| G["DeepSeek 聊天"]
+```
 
-## 构建与验收
+## ✨ 功能特性
 
-在装有 Swift 和 Command Line Tools 的 Mac 上运行 ./build.sh，输出通用二进制和 ZIP。最低部署目标为 macOS 13。当前为本地临时签名，未公证。
+| 功能 | 怎么用 |
+| --- | --- |
+| 🖥️ 桌面陪伴 | 散步、跑步、瑜伽、办公、发呆、午休。自由活动时，中午 12 点至下午 2 点有机会自动午休。 |
+| ☕ 日常动作 | 吃饭、看 iPad、喝咖啡。喝咖啡时，Yana 会举杯、用吸管抿一口，再把杯子放下。 |
+| 💗 六种表情 | 开心、伤心、生气、爱你哦（比心）、惊讶、无语。单击人物也能触发比心。 |
+| 🖱️ 桌面控制 | 拖动定位，右键切换小、中、大三档尺寸，也可以暂停、隐藏或归位。 |
+| 💬 聊一会儿 | 双击打开聊天窗口。输入一句话，按回车发送。 |
+| 🔐 换一台 Mac | 密钥可保存在本机钥匙串，也可用迁移口令加密导出。两台 Mac 可以使用不同的 Apple 账户。 |
 
-运行 bash Tools/verify.sh 可检查卷发间的底色残留并生成深色和蓝色背景预览，还会检查三档尺寸下的画面边界、站立动作与午休下半身的像素稳定性、触地位置和大块断开。生成的分帧图和记录保存在 .build/。之后可用 bash Tools/preview.sh 生成 GIF，需要 ffmpeg。日常动作和表情包的合辑在 dist 中，为无缝循环调整了部分动作的播放速度。独立动图在 dist/表情包 和 dist/Yana-Stickers.zip 中。
+<details>
+<summary><strong>查看更多动作动图</strong> · 散步、跑步、瑜伽、办公和午休</summary>
 
-原始立绘与设定卡在 Assets/Originals。未改写用户原文件。午休使用用户选中的透明插图，其他动作以原图局部和手绘轮廓组合。袖子、关节、动作及遮挡关系含补绘，详见 Sources。午休原稿提示词见 Assets/制作说明.md。
+<p align="center">
+  <img src="Yana.gif" width="49%" alt="散步、跑步、瑜伽和办公" />
+  <img src="Yana-Nap.gif" width="49%" alt="蜷在粉色枕头上午休" />
+</p>
+
+</details>
+
+## 🚀 快速开始
+
+1. **下载** [Yana-Mac-0.3.5-Guide.zip](https://github.com/zhaipan0211-droid/Yana/releases/download/v0.3.5/Yana-Mac-0.3.5-Guide.zip)（约 13 MB），解压后会看到中文教程和 `Yana-Mac.zip`。
+2. **安装** 再解压 `Yana-Mac.zip`，将 `Yana.app` 拖到「应用程序」文件夹。
+3. **启动** 双击 Yana。她会出现在桌面右下角，屏幕顶部菜单栏也会多出一颗爱心。
+
+> ⚠️ 当前版本采用本地临时签名，尚未经过 Apple 公证。如果提示「无法验证开发者」，请先核实下载来源，再参考 [Apple 官方说明](https://support.apple.com/zh-cn/102445)。如果系统提示文件损坏或有害，请停止打开。
+
+## ⚙️ 聊天设置与隐私
+
+**双击 Yana → 点聊天窗口右上角的滑杆图标 → 填写自己的 API Key → 打开 DeepSeek 开关。** 想在下次启动时继续使用，可点「存入本机钥匙串」。
+
+| 项目 | 数据如何处理 |
+| --- | --- |
+| 离线聊天 | 由本地预设短句回复。离线记录不会发给 DeepSeek。 |
+| 云端聊天 | 开启后将当前消息和本次云端对话最近 10 轮发送给 DeepSeek，使用你的 API 额度。 |
+| 聊天记录 | 保存在本机 `~/Library/Application Support/Yana/history.json`。打开聊天和使用时清理超过 7 天的消息。清空后 8 秒内可撤销。 |
+| API Key | 未保存的密钥会在关闭联网或退出时清除。已保存的密钥可在设置中点「移除本机密钥」删除。 |
+
+<details>
+<summary><strong>如何把密钥带到另一台 Mac？</strong></summary>
+
+1. 在原电脑的聊天设置里点「加密导出…」，设置至少 12 个字符的独立口令，保存 `Yana.yanakey`。
+2. 将迁移文件传到另一台 Mac，单独保管口令。不要把真实密钥、迁移文件或口令上传到 GitHub。
+3. 新电脑安装 Yana 后，进入聊天设置，点「导入密钥…」，选择文件并输入口令。确认保存后，手动打开 DeepSeek。
+4. 两台 Mac 共用同一份 API 额度，聊天记录各自保留。换密钥后需重新导入。忘记口令时，可在原电脑重新导出。
+
+[查看图文教程第 4 页](output/pdf/Yana-Mac使用教程.pdf#page=4)
+
+</details>
+
+<details>
+<summary><strong>看不到 Yana，或者她一直停在同一个动作？</strong></summary>
+
+- 点菜单栏爱心，选择「显示 Yana」或「回到桌面右下角」。如果爱心也消失了，请从「应用程序」重新启动 Yana。
+- 手动选定动作后，Yana 会一直保持该动作。点「自由活动」恢复自动切换。
+- 打开聊天或动作菜单时，桌宠动画会暂停。关闭窗口后，若仍处于暂停状态，请点「继续」。
+
+</details>
+
+## 🧱 技术栈
+
+| 模块 | 实现 |
+| --- | --- |
+| 🖥️ 桌面窗口 | Swift · AppKit，透明浮窗、菜单栏入口、拖动与屏幕边界检测 |
+| 🎨 动作渲染 | Core Graphics · ImageIO，角色分层、步态、卷发与挎包摆动、午休呼吸 |
+| 🎛️ 交互界面 | SwiftUI，动作选择、聊天窗口与密钥设置 |
+| 💬 聊天 | 本地规则回复 · 可选 [DeepSeek API](https://api-docs.deepseek.com/zh-cn/) |
+| 🔒 本机存储 | JSON 聊天记录 · macOS 钥匙串 · CryptoKit 加密迁移 |
+
+## 📁 目录结构
+
+```text
+Assets/           应用图标、角色设定卡、原始插画和制作说明
+Sources/          桌宠窗口、动画、聊天和密钥管理
+Tools/            预览生成、动画检查与密钥测试
+media/            项目首页图标和菜单演示动图
+output/pdf/       Mac 中文图文教程
+Info.plist        应用标识、版本和最低系统要求
+build.sh          构建通用 Mac 应用和 ZIP 安装包
+```
+
+## 🛠️ 从源码构建
+
+在装有 Swift 和 Xcode Command Line Tools 的 Mac 上执行以下命令。
+
+```bash
+git clone https://github.com/zhaipan0211-droid/Yana.git
+cd Yana
+./build.sh
+open dist/Yana.app
+```
+
+构建脚本分别编译 `arm64` 和 `x86_64`，再合并为通用应用，输出 `dist/Yana.app` 和 `dist/Yana-Mac.zip`。
+
+## 🧪 测试与预览
+
+在项目根目录完成构建后运行以下命令。生成 GIF 需要额外安装 FFmpeg。
+
+```bash
+# 检查三档尺寸下的动作边界、肢体连接、落脚位置、咖啡杯和吸管
+bash Tools/verify.sh
+
+# 生成动作预览和独立表情 GIF
+bash Tools/preview.sh
+```
+
+密钥测试使用随机生成的临时数据，在本机钥匙串中创建并清理独立测试项，无需真实 API Key。
+
+```bash
+swiftc -O Sources/KeyTransfer.swift Tools/KeyChecks.swift -o .build/keychecks
+.build/keychecks
+```
+
+---
+
+## 📚 更多文档
+
+| 文档 | 内容 |
+| --- | --- |
+| [Mac 使用教程 · PDF](output/pdf/Yana-Mac使用教程.pdf) | 安装、动作控制、聊天设置、跨 Mac 迁移密钥 |
+| [角色素材制作说明](Assets/制作说明.md) | 角色参考图、午休插画与动画制作方式 |
+| [版本发布记录](https://github.com/zhaipan0211-droid/Yana/releases) | 安装包、版本说明和更新内容 |
